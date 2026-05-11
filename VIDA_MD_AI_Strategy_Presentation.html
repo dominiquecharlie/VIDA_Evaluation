@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Managing Director: AI Strategy & Impact — Dominique Oquendo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --green: #2d6a4f;
+    --green-mid: #52b788;
+    --green-light: #d8f3dc;
+    --green-pale: #f0faf3;
+    --amber: #b45309;
+    --amber-light: #fef3c7;
+    --blue: #1d6fa5;
+    --blue-light: #dbeafe;
+    --gray: #6b7280;
+    --gray-light: #f3f4f6;
+    --border: #e5e7eb;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fafaf8;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 40px;
+    height: 52px;
+    overflow-x: auto;
+  }
+  nav a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0 18px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--white);
+    border-bottom-color: var(--green-mid);
+  }
+  nav .nav-title {
+    color: white;
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    padding-right: 24px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 72px 40px;
+  }
+  section + section {
+    border-top: 1px solid var(--border);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 96px 40px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    background: var(--green-light);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green);
+  }
+  .hero-meta {
+    color: var(--gray);
+    font-size: 15px;
+    margin-bottom: 40px;
+  }
+  .hero-meta strong { color: var(--ink); }
+
+  .two-lanes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .lane-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .lane-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--green);
+  }
+  .lane-card h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .lane-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* SECTION TITLES */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 36px);
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .section-intro {
+    color: var(--gray);
+    font-size: 15px;
+    max-width: 680px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  /* EVIDENCE CARDS */
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .evidence-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .evidence-card h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--green-light);
+  }
+  .evidence-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .evidence-card ul li {
+    font-size: 13.5px;
+    color: var(--gray);
+    padding: 5px 0 5px 16px;
+    position: relative;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .evidence-card ul li:last-child { border-bottom: none; }
+  .evidence-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--green-mid);
+  }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+
+  table.styled {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.styled th {
+    background: var(--ink);
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 11px 14px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  table.styled td {
+    padding: 13px 14px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  table.styled tr:last-child td { border-bottom: none; }
+  table.styled tr:hover td { background: var(--green-pale); }
+  table.styled .sec-row td {
+    background: var(--green);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+  }
+  table.styled .sec-row:hover td { background: var(--green); }
+
+  .badge {
+    display: inline-block;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    white-space: nowrap;
+  }
+  .b-doing { background: var(--green-light); color: var(--green); }
+  .b-partial { background: var(--blue-light); color: var(--blue); }
+  .b-begin { background: var(--amber-light); color: var(--amber); }
+  .b-active { background: var(--blue-light); color: var(--blue); }
+  .b-next { background: var(--amber-light); color: var(--amber); }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: var(--gray);
+    align-items: center;
+  }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+
+  /* PILLAR LABEL */
+  .pillar { font-weight: 600; color: var(--ink); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 40px;
+    font-size: 13px;
+  }
+  footer strong { color: rgba(255,255,255,0.85); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--green-mid), transparent);
+    margin: 0 40px;
+    opacity: 0.4;
+  }
+
+  @media (max-width: 640px) {
+    section, .hero { padding: 48px 20px; }
+    .two-lanes { grid-template-columns: 1fr; }
+    nav { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-title">MD: AI Strategy & Impact</span>
+  <a href="#landscape">The Landscape</a>
+  <a href="#evidence">What We've Built</a>
+  <a href="#skills">AI Skills</a>
+  <a href="#learning">Learning Path</a>
+  <a href="#role">The Role</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-label">Strategic Proposal — VIDA Collaborative</div>
+  <h1>Managing Director,<br><em>AI Strategy & Impact</em></h1>
+  <div class="hero-meta">
+    <strong>Dominique Charlie Oquendo</strong> (she/her) &nbsp;·&nbsp;
+    Senior Strategist &nbsp;·&nbsp; VIDA Collaborative
+  </div>
+  <p style="color: var(--gray); max-width: 640px; line-height: 1.75; font-size: 15px;">
+    The organizations we serve are navigating one of the most significant operational shifts in recent memory. This proposal outlines what it looks like for VIDA to formalize and grow its AI practice together — with focused leadership, intentional infrastructure, and the values-driven approach our clients deserve.
+  </p>
+  <div class="two-lanes">
+    <div class="lane-card">
+      <h3>Internal</h3>
+      <p>VIDA's AI strategy, governance infrastructure, tool library, staff capacity, and delivery standards across all engagements.</p>
+    </div>
+    <div class="lane-card">
+      <h3>External</h3>
+      <p>AI-specific client engagements, proposals, partnerships, thought leadership, and the funding pipeline.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: LANDSCAPE -->
+<section id="landscape">
+  <div class="section-label">Section 1</div>
+  <h2 class="section-title">The Landscape</h2>
+  <p class="section-intro">
+    The AI integration space is shifting faster than most organizations can track. Nonprofits, government agencies, and philanthropic foundations face real pressure to adopt AI responsibly, without the internal capacity or governance infrastructure to do it well. VIDA is already positioned to meet that need. The foundation is in place. This proposal is about formalizing it together.
+  </p>
+  <div class="evidence-grid">
+    <div class="evidence-card">
+      <h4>Why this matters now</h4>
+      <ul>
+        <li>Mission-driven organizations are adopting AI without adequate governance frameworks</li>
+        <li>Federal and state AI policy is moving fast with direct implications for VIDA's client sectors</li>
+        <li>Equity gaps in AI deployment are widening without intentional community-centered practice</li>
+        <li>Funders are beginning to require AI readiness as part of grant-funded work</li>
+      </ul>
+    </div>
+    <div class="evidence-card">
+      <h4>Where VIDA already stands</h4>
+      <ul>
+        <li>Internal AI tools and infrastructure already being built and adopted</li>
+        <li>Active AI integration engagement pipeline including St. David's Foundation</li>
+        <li>Ethical AI framework developed through community co-design</li>
+        <li>AI-specific funding pursuit actively in progress</li>
+        <li>Growing external visibility</li>
+      </ul>
+    </div>
+    <div class="evidence-card">
+      <h4>What formalizing this enables</h4>
+      <ul>
+        <li>Consistent AI delivery standards across all VIDA engagements</li>
+        <li>A visible, trusted external AI practice that opens new market opportunities</li>
+        <li>Internal infrastructure the team can use independently and confidently</li>
+        <li>A clear pipeline owner who connects capacity to opportunity</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: EVIDENCE -->
+<section id="evidence">
+  <div class="section-label">Section 2</div>
+  <h2 class="section-title">What We've Been Building</h2>
+  <p class="section-intro">
+    The AI practice area at VIDA is already generating real value internally and externally. This is a picture of the work underway across the team — the foundation we are building from.
+  </p>
+  <div class="evidence-grid">
+    <div class="evidence-card">
+      <h4>Internal tools & infrastructure</h4>
+      <ul>
+        <li>VIDA Internal AI Strategy — 15-section strategy document and 19-slide staff presentation</li>
+        <li>VIDA Proposal Budget Builder — a standing internal Claude Project with structured prompt library and training video</li>
+        <li>Ethical AI Skill.md — community-centered AI resource available to all staff, co-designed with two Black-led grassroots organizations</li>
+        <li>Contributed to VIDA website with blog post on AI ethics</li>
+        <li>Assessing internal data structure to improve tool creation capacity</li>
+      </ul>
+    </div>
+    <div class="evidence-card">
+      <h4>Client-facing AI work</h4>
+      <ul>
+        <li>St. David's Foundation — led six-phase AI integration proposal with governance framework, budget logic model, and case studies</li>
+        <li>Strategic decision to bring in an external AI advisor rather than overstate credentials</li>
+        <li>HTML/JavaScript participatory evaluation tools hosted publicly on GitHub</li>
+        <li>Introduced interactive website methodology as a client deliverable approach</li>
+        <li>Active partner comms on AI integration funding pursuit</li>
+      </ul>
+    </div>
+    <div class="evidence-card">
+      <h4>Field presence & capacity building</h4>
+      <ul>
+        <li>Local AI community forums sourced and shared with the VIDA team</li>
+        <li>VIDA website blog post on AI ethics shared with potential AI partners</li>
+        <li>Active LinkedIn thought leadership advancing VIDA's AI visibility</li>
+        <li>IBM AI Engineer Professional Certificate — in progress, paused for applied delivery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: AI SKILLS MAP -->
+<section id="skills">
+  <div class="section-label">Section 3</div>
+  <h2 class="section-title">AI Skills Developed & Opportunities Taken</h2>
+  <p class="section-intro">
+    The following maps AI competencies developed over the past year to the specific opportunities that built them, and connects each to the MD-level responsibility it supports at VIDA.
+  </p>
+  <div class="table-wrap">
+    <table class="styled">
+      <thead>
+        <tr>
+          <th style="width:20%">AI Skill Developed</th>
+          <th style="width:44%">Opportunities Taken</th>
+          <th style="width:36%">MD-Level Connection</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="sec-row"><td colspan="3">Governance and Strategy</td></tr>
+        <tr>
+          <td><span class="pillar">AI governance design</span></td>
+          <td>Led AI governance framework for St. David's Foundation proposal; distinguished real governance from compliance theater. Integrated enterprise AI operating model and agentic AI risk frameworks. Grounded VIDA's internal AI Governance Playbook across a 15-section strategy document.</td>
+          <td><strong>Technology & Systems</strong> — leads selection and improvement of systems that support delivery and operations; drives organizational practices</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">AI integration leadership</span></td>
+          <td>Formally titled AI Integration Lead on St. David's Foundation pursuit. Strategic decision to recruit external healthcare AI advisor. Leading partner comms for AI integration funding pursuit targeting orgs like St. David's.</td>
+          <td><strong>Growth + Partnerships</strong> — owns proposal process; leads major pursuit strategy; strengthens key partnerships in priority areas</td>
+        </tr>
+        <tr class="sec-row"><td colspan="3">Tooling and Infrastructure</td></tr>
+        <tr>
+          <td><span class="pillar">AI-powered internal tooling</span></td>
+          <td>Built VIDA Proposal Budget Builder as a standing internal tool. Created AI-generated training video to support adoption. Embedded a structured Claude Project with prompt library guiding users through the full budget workflow.</td>
+          <td><strong>Operations + Evolution</strong> — improves delivery models and workflows; drives continuous improvement of tools and organizational practices</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Interactive tech for evaluation</span></td>
+          <td>Built HTML/JavaScript participatory evaluation tools hosted publicly on GitHub. Introduced interactive website methodology to a client as a deliverable approach.</td>
+          <td><strong>Delivery + Quality</strong> — advances delivery methods and tools; drives consistency and learning across engagements</td>
+        </tr>
+        <tr class="sec-row"><td colspan="3">Ethics and Community Grounding</td></tr>
+        <tr>
+          <td><span class="pillar">Equity-centered AI practice</span></td>
+          <td>Designed and facilitated co-design process with two Black-led grassroots organizations to build an Ethical AI / community-centered Skill.md. Skill is available to all VIDA staff as a reusable resource.</td>
+          <td><strong>Culture + Brand</strong> — embeds consistent cultural norms; advances thought leadership; translates practice into external-facing frameworks</td>
+        </tr>
+        <tr class="sec-row"><td colspan="3">Capacity Building and Field Presence</td></tr>
+        <tr>
+          <td><span class="pillar">Team AI capacity building</span></td>
+          <td>Sourced and shared local AI community forums for the VIDA team to attend. Created training video for Budget Builder to support team adoption without direct facilitation. Created the process for internal AI tool making and build requests.</td>
+          <td><strong>People Systems + Leadership</strong> — develops the leadership bench; builds healthy ways of working; designs systems the team can run independently</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">AI funding and partnerships</span></td>
+          <td>Identified AI-specific funding opportunities aligned with VIDA's service areas. Leading active partner comms with a firm positioned for AI integration pursuits.</td>
+          <td><strong>Financial Sustainability + Growth</strong> — advances pipeline development; builds partnerships in priority areas; connects capacity to opportunity</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: LEARNING MAP -->
+<section id="learning">
+  <div class="section-label">Section 4</div>
+  <h2 class="section-title">AI Learning Path & Growth Trajectory</h2>
+  <p class="section-intro">
+    The following maps AI skills actively being built and next-priority learning areas to the opportunities taken to develop them, and why each matters for the MD role.
+  </p>
+  <div class="legend">
+    <span><span class="badge b-active">In progress</span> Actively pursuing</span>
+    <span><span class="badge b-next">Next</span> Recommended next area</span>
+  </div>
+  <div class="table-wrap">
+    <table class="styled">
+      <thead>
+        <tr>
+          <th style="width:22%">AI Skill to Learn</th>
+          <th style="width:42%">Opportunities Taken to Learn It</th>
+          <th style="width:36%">Why It Matters for MD Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="sec-row"><td colspan="3">Technical Foundations</td></tr>
+        <tr>
+          <td><span class="badge b-active">In progress</span><br><span class="pillar">AI engineering fundamentals</span><br><small style="color:var(--gray)">(IBM cert)</small></td>
+          <td>Enrolled in IBM AI Engineer Professional Certification. Paused to prioritize applied AI work at VIDA — still on learning agenda. Real-world application through Budget Builder, Skill.md, and Rootwork development has run in parallel.</td>
+          <td>MD role requires technology leadership credibility — formal fluency supports leading systems selection and delivery model improvement</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-active">In progress</span><br><span class="pillar">Building AI-powered tools from scratch</span></td>
+          <td>Developing Rootwork — an AI-powered guided planning platform built independently under Intentional Data. AI-powered pathways covering community voice, funding matching, program design, and logic model co-creation. First full app build.</td>
+          <td>Demonstrates product thinking and technical ownership beyond consulting — directly relevant to MD's Technology and Systems scope and Evolution pillar</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-active">In progress</span><br><span class="pillar">AI field learning through webinars</span></td>
+          <td>Attended 7 webinars covering agentic AI, AI governance, and AI in evaluation. Will continue to source and attend webinars as the field evolves and apply learnings directly to VIDA's practice area.</td>
+          <td>MD role requires staying current with the field — active learning signals leadership credibility and ensures VIDA's AI practice reflects emerging best practices</td>
+        </tr>
+          <td>Foundational exposure through agentic AI governance research and execution gap analysis for St. David's proposal. Identified stacking AI tools into full workflows as an explicit learning goal.</td>
+          <td>Agentic systems are where AI governance gaps are most consequential — MD leading AI integration work needs to understand how these workflows behave and fail before advising clients on them</td>
+        </tr>
+        <tr class="sec-row"><td colspan="3">Governance and Ethics</td></tr>
+        <tr>
+          <td><span class="badge b-active">In progress</span><br><span class="pillar">AI governance architecture</span></td>
+          <td>Deep study of the difference between compliance theater and real governance; worked through enterprise AI operating model and agentic risk frameworks. Applied directly to St. David's proposal and VIDA's internal AI Strategy and Governance Playbook.</td>
+          <td>MD role owns technology and systems decisions — governance literacy is the foundation for advising clients and leading internal practices that hold up to external review</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-active">In progress</span><br><span class="pillar">Community-centered and ethical AI practice</span></td>
+          <td>Co-designed an Ethical AI Skill.md with two Black-led grassroots orgs through a facilitated co-design process. Applied equity AI research (Brookings, AI Equity Project, NPJ Digital Medicine) across proposals and practice.</td>
+          <td>Differentiator for VIDA in equity-focused markets — MD should be shaping how the organization embeds this into all AI delivery, not just flagging it as a value</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-next">Next</span><br><span class="pillar">AI policy and regulatory landscape</span></td>
+          <td>Emerging interest — tangentially engaged through governance framework research. Recommended as a next area given the pace of federal and state AI policy development and its implications for nonprofit and government clients.</td>
+          <td>MD advising public sector and philanthropic clients on AI adoption needs working knowledge of the policy environment — to shape proposals and protect clients from compliance risk</td>
+        </tr>
+        <tr class="sec-row"><td colspan="3">Applied and Strategic AI</td></tr>
+        <tr>
+          <td><span class="badge b-active">In progress</span><br><span class="pillar">AI prompt design and system architecture</span></td>
+          <td>Built the VIDA Proposal Budget Builder as a structured Claude Project with a prompt library. Built a community-centered Ethical AI Skill.md. Developed custom Claude projects for client and internal use. Learning by building, not by coursework.</td>
+          <td>MD owns delivery model improvement — knowing how to architect AI tools that teams can actually use is operations leadership, not just technical skill</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-next">Next</span><br><span class="pillar">AI product development and product strategy</span></td>
+          <td>Rootwork is the live learning lab — business model, user pathways, and feature design have all been developed. Not yet formally studied as a discipline.</td>
+          <td>If VIDA moves into AI product offerings for clients, MD needs product ownership fluency — Rootwork is the proof of concept that demonstrates this trajectory</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-next">Next</span><br><span class="pillar">AI evaluation and measurement frameworks</span></td>
+          <td>Not yet pursued as a standalone learning area. Closely adjacent to existing evaluation expertise. As VIDA takes on more AI integration engagements, measuring AI adoption effectiveness and governance maturity will be essential.</td>
+          <td>MD ensures engagement quality and impact alignment — evaluation of AI interventions is a natural extension of VIDA's existing methodology and a gap in the current field that VIDA could own</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 5: THE ROLE -->
+<section id="role">
+  <div class="section-label">Section 5</div>
+  <h2 class="section-title">The Role in Practice</h2>
+  <p class="section-intro">
+    The following maps every pillar of the Managing Director, Strategy and Impact role to what an AI-specific scope looks like at VIDA — where we are already delivering, where we are growing, and the conversations we want to have together to move forward with intention.
+  </p>
+  <div class="legend">
+    <span><span class="badge b-doing">Already doing</span></span>
+    <span><span class="badge b-partial">Partially there</span></span>
+    <span><span class="badge b-begin">Begin doing / need support</span></span>
+  </div>
+  <div class="table-wrap">
+    <table class="styled">
+      <thead>
+        <tr>
+          <th style="width:12%">JD Pillar</th>
+          <th style="width:22%">What this looks like in practice at VIDA (AI-specific)</th>
+          <th style="width:22%">What I am already doing</th>
+          <th style="width:22%">What I need to begin doing</th>
+          <th style="width:22%">Collaborative ask</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="sec-row"><td colspan="5">Thriving Communities</td></tr>
+        <tr>
+          <td><span class="pillar">Direction</span></td>
+          <td>Own VIDA's AI strategic direction internally and externally. Set the AI framework all engagements operate from. Build the internal AI infrastructure: tool library, approval workflow, staff request channel, and living governance documentation beyond a dos and don'ts list.</td>
+          <td><span class="badge b-doing">Already doing</span><br>Built Budget Builder, Ethical AI Skill.md, GitHub-hosted tools. Led AI strategy for St. David's. Identified internal infrastructure gaps. Built VIDA's internal AI strategy. Contributed to VIDA website with blog post on AI ethics.</td>
+          <td>Formalize the internal AI infrastructure system. Create a centralized tool library, approval process, and staff input channel. Establish VIDA's AI strategic framework as a living tool I maintain and evolve.</td>
+          <td>Can we formalize ownership of VIDA's internal AI infrastructure and strategy? I'd like to propose a system to address the current gaps in tool storage, approval, and staff access — and work with the team to build it.</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Delivery</span></td>
+          <td>Serve as the strategic AI advisor on any VIDA engagement involving AI integration, adoption, or governance. Ensure AI components are coherent, defensible, and high quality across the portfolio.</td>
+          <td><span class="badge b-doing">Already doing</span><br>Led AI delivery on St. David's. Built AI components into proposals and deliverables. Currently running partner comms on AI integration funding pursuit.</td>
+          <td>Be brought into other engagements in a formal advisory capacity when AI is involved. Create a clear internal signal for when to loop in AI advisory.</td>
+          <td>I'd like to rebuild our proposal storage to allow for easier AI integration across the team.</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Quality</span></td>
+          <td>Set and maintain the standard for what a rigorous, ethical AI engagement looks like at VIDA. Turn one-off artifacts into VIDA's repeatable standard.</td>
+          <td><span class="badge b-partial">Partially there</span><br>Built the Ethical AI Skill.md through co-design. Developed St. David's governance framework. Created proposal rubric and quality check tools. These are one-off artifacts, not yet a formal standard.</td>
+          <td>Codify these into a reusable VIDA AI quality standard. Document what good looks like so any team member can apply it consistently.</td>
+          <td>I'd like to formalize the AI quality standards I've been building into a shared resource for the team. Can we create a home for these and build time into my scope to maintain them?</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Representation</span></td>
+          <td>Contribute to VIDA's external voice on AI strategy and ethical integration. Publish thought leadership, develop case studies from engagements, and build external visibility for VIDA's AI practice area.</td>
+          <td><span class="badge b-partial">Partially there</span><br>Active LinkedIn presence. Sourced AI community forums. Written blogs on AI ethics shared with potential AI partners.</td>
+          <td>Continue to publish under VIDA brand. Develop case studies from active engagements. Deepen VIDA's external AI thought leadership presence.</td>
+          <td>Can we create a pathway for publishing thought leadership and representing VIDA's AI work externally? I'd love to explore what that looks like together.</td>
+        </tr>
+        <tr class="sec-row"><td colspan="5">Thriving Team</td></tr>
+        <tr>
+          <td><span class="pillar">Leadership</span></td>
+          <td>Build AI fluency and leadership capacity across VIDA's existing team. Ensure staff can confidently lead AI components of engagements without needing to escalate every decision.</td>
+          <td><span class="badge b-doing">Already doing</span><br>Built Budget Builder and training video for staff adoption. Created Ethical AI Skill.md as a reusable team resource. Sourced AI community forums for team attendance.</td>
+          <td>Design a formal AI capacity building pathway for VIDA staff. Move from ad hoc tools to a structured approach to building team-wide AI fluency.</td>
+          <td>Can we build AI fluency development into VIDA's staff growth expectations? I'd like to design a lightweight pathway and would need protected time to facilitate it.</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Culture</span></td>
+          <td>Set the cultural standard for how VIDA approaches AI. Embed community accountability into how the team operates, not just what the documentation says.</td>
+          <td><span class="badge b-doing">Already doing</span><br>Facilitated Ethical AI co-design process with two Black-led grassroots orgs. Built community accountability into VIDA's AI Skill.md. This work reflects VIDA's values, not just technical compliance.</td>
+          <td>Formalize this into an onboarding touchpoint and a recurring team norm. Make community-centered AI practice part of how VIDA introduces itself on every AI engagement.</td>
+          <td>Can the Ethical AI framework I co-designed become a formal part of how VIDA onboards staff and orients new AI engagements?</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">People Systems</span></td>
+          <td>Shape how VIDA hires for AI fluency, orients new staff to AI tools and standards, and incorporates AI competency into performance conversations.</td>
+          <td><span class="badge b-begin">Begin doing</span><br>Not yet doing this formally. Have built tools and resources that could anchor an onboarding framework but they are not yet integrated into people systems.</td>
+          <td>Contribute to how AI competency shows up in hiring criteria and performance frameworks. Develop a lightweight AI onboarding module for new VIDA staff.</td>
+          <td>Can I be included in conversations about how AI fluency shows up in hiring and performance? I have a point of view on what baseline AI competency should look like for our team.</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Supervision</span></td>
+          <td>As the AI practice area grows, provide oversight and coaching to staff on AI engagements. In the near term, provide informal guidance on AI tools, governance, and practice.</td>
+          <td><span class="badge b-partial">Partially there</span><br>Providing guidance on AI approach on shared engagements. No direct reports currently.</td>
+          <td>Formalize an advisory and coaching role on AI engagements. Build toward direct oversight of AI-specific work as the practice grows.</td>
+          <td>As we grow our AI portfolio, can we discuss what formal oversight of AI work might look like? I want to be building toward that even before it exists.</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Alignment</span></td>
+          <td>Ensure all VIDA staff and engagements operate from the same AI framework rather than making individual decisions in isolation.</td>
+          <td><span class="badge b-partial">Partially there</span><br>Identified the alignment gap clearly. Built tools that currently have no central home. Infrastructure to create alignment exists in pieces, not as a system.</td>
+          <td>Build and launch the centralized AI infrastructure system. Create the connective tissue between VIDA's existing AI documentation and the tools, approvals, and staff needs that sit outside it.</td>
+          <td>The current gap in how we store, approve, and share AI tools is creating inconsistency across the team. Can I be resourced to build a solution for this?</td>
+        </tr>
+        <tr class="sec-row"><td colspan="5">Company Strength & Adaptability</td></tr>
+        <tr>
+          <td><span class="pillar">Operations</span></td>
+          <td>Improve how VIDA delivers AI work — the tools, workflows, and standards that make AI engagements more consistent, efficient, and high quality.</td>
+          <td><span class="badge b-doing">Already doing</span><br>Budget Builder as a standing internal tool. Ethical AI Skill.md as a workflow resource. GitHub-hosted interactive evaluation tools. Internal AI strategy document and governance playbook.</td>
+          <td>Systematize what I've built. Create a home for these tools, a process for adding new ones, and a rhythm for reviewing and improving them over time.</td>
+          <td>I have built several operational tools that do not have a formal home or maintenance plan yet. Can we create the infrastructure to support and sustain them?</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Technology & Systems</span></td>
+          <td>Own VIDA's AI tool selection, governance, and systems decisions. Know what tools exist, what they're appropriate for, what governance they require, and when they need to be retired.</td>
+          <td><span class="badge b-doing">Already doing</span><br>Testing AI tool selection and governance at the engagement level. Built internal tools. Identified the gap in how approved tools are stored and accessed. Developed AI governance frameworks for client engagements.</td>
+          <td>Formalize this as an organizational function. Own a living AI tool registry for VIDA. Establish a governance process for tool approval beyond the existing documentation.</td>
+          <td>Can I work with our operations lead to build a formal AI tool registry and approval process that sits alongside the existing documentation he built?</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Financial Sustainability</span></td>
+          <td>Own the financial health of VIDA's AI-specific portfolio. Ensure AI engagements are scoped and priced appropriately. Build a sustainable AI revenue lane through pursuits, partnerships, and funding opportunities.</td>
+          <td><span class="badge b-partial">Partially there</span><br>Built budget logic model for St. David's proposal. Running partner comms on AI funding pursuit. Budget Builder standardizes how AI work gets scoped and priced in proposals.</td>
+          <td>Track and own the AI portfolio pipeline as a distinct lane. Report on its health, flag risks, and make resourcing recommendations.</td>
+          <td>Can we begin tracking AI-specific engagements and pursuits as a distinct portfolio lane?</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Capacity & Resourcing</span></td>
+          <td>Assess VIDA's internal AI capacity against the pipeline. Know when to build internally vs. bring in external partners. Make resourcing recommendations for AI-specific work.</td>
+          <td><span class="badge b-partial">Partially there</span><br>Recruited external AI advisor for St. David's rather than overstating VIDA's credentials — capacity and resourcing judgment in practice.</td>
+          <td>Apply this judgment formally and consistently. Develop a clear picture of VIDA's current AI capability and where the gaps are as the pipeline grows.</td>
+          <td>As our AI pipeline grows, can I be the person who assesses whether we have the internal capacity to deliver, and who we need to bring in when we don't?</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Evolution</span></td>
+          <td>Drive continuous improvement of VIDA's AI delivery approaches, tools, and organizational practices. Ensure what we build today gets better over time.</td>
+          <td><span class="badge b-doing">Already doing</span><br>Building tools with longevity in mind — assessing internal data structure and how to reorganize to allow for better tool creation.</td>
+          <td>Build a formal review rhythm into VIDA's AI practice. Regular audits of tools, standards, and approaches against what the field is doing and what clients need.</td>
+          <td>Can we build a quarterly AI practice review — a standing moment to audit our tools, standards, and approaches and keep them current?</td>
+        </tr>
+        <tr class="sec-row"><td colspan="5">Expanding Reach & Possibility</td></tr>
+        <tr>
+          <td><span class="pillar">Growth</span></td>
+          <td>Own the proposal process and pursuit strategy for AI-specific engagements. Lead from the front on AI pursuits, not in a supporting role behind another lead.</td>
+          <td><span class="badge b-doing">Already doing</span><br>Led St. David's proposal as the primary AI contributor. Built the Budget Builder as proposal infrastructure. Running partner comms on AI funding pursuit.</td>
+          <td>Lead on AI-specific engagements. Shape the approach, coordinate contributors, and own the proposal process end to end.</td>
+          <td>On AI-specific pursuits, can I move from supporting the proposal process to owning it from the front?</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Partnerships</span></td>
+          <td>Own VIDA's AI-specific partnership relationships. The partner firm, the co-design relationships, the AI community network — these run through me, not through whoever happens to be leading a given pursuit.</td>
+          <td><span class="badge b-doing">Already doing</span><br>Managing partner firm relationship for AI funding pursuit. Co-design relationships with two Black-led grassroots orgs. AI community forums network.</td>
+          <td>Build a partnership strategy that maps key relationships to VIDA's AI growth priorities.</td>
+          <td>I'd like mentor support on how to best seek out and steward these relationships strategically.</td>
+        </tr>
+        <tr>
+          <td><span class="pillar">Brand & Reputation</span></td>
+          <td>Help advance VIDA's external AI presence. Translate engagement work into thought leadership, case studies, and external communications that build VIDA's reputation as a trusted partner in ethical AI integration.</td>
+          <td><span class="badge b-partial">Partially there</span><br>Active LinkedIn presence. Written blogs on AI ethics shared with potential AI partners. Sourced AI community forums. Raw material from St. David's and Ethical AI co-design. Not yet doing this formally under VIDA's brand.</td>
+          <td>Publish thought leadership under VIDA's brand. Develop formal case studies from AI engagements.</td>
+          <td>Can we build a pathway for publishing AI thought leadership under VIDA's brand and contributing to how VIDA shows up externally in this space?</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLOSING -->
+<section id="close" style="text-align: center; padding-top: 60px; padding-bottom: 80px;">
+  <div class="section-label" style="text-align:center">How We Grow This Together</div>
+  <h2 class="section-title" style="text-align:center; margin: 0 auto 16px;">The foundation is already in place.</h2>
+  <p style="color: var(--gray); max-width: 580px; margin: 0 auto; font-size: 15px; line-height: 1.8;">
+    Formalizing this role is not a pivot. It is a natural next step for a practice area that is already generating results for VIDA and our clients. The landscape is shifting. Our clients are navigating it. We have the experience, the frameworks, and the relationships to lead alongside them — and this is how we build that capacity with intention, together.
+  </p>
+</section>
+
+<footer>
+  <strong>Dominique Charlie Oquendo</strong> &nbsp;·&nbsp; she/her &nbsp;·&nbsp; Senior Strategist &nbsp;·&nbsp; VIDA Collaborative &nbsp;·&nbsp; 2026
+</footer>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id], div.hero[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
